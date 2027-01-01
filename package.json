@@ -1,7 +1,7 @@
 {
   "name": "majestic-helper",
   "productName": "Majestic Helper",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Majestic Helper — оффлайн-помощник по правилам и законам проекта Majestic RP.",
   "main": "main.js",
   "author": "Teiker",

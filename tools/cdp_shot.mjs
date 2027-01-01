@@ -85,6 +85,8 @@ try {
       discordCard: !document.querySelector('#discordToggle') || document.querySelector('#discordToggle').offsetParent === null,
     },
     dbStat: document.querySelector('#dbStat')?.textContent,
+    serverTabs: [...document.querySelectorAll('#serverTabs .chip')].map(x => x.textContent),
+    homeStats: [...document.querySelectorAll('.hero-stats b')].map(x => x.textContent),
     homeH1: document.querySelector('.home-hero h2')?.innerText,
     themePresets: [...document.querySelectorAll('#themePresets .theme-preset b')].map(x => x.textContent),
     sem: null,

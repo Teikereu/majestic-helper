@@ -18,3 +18,4 @@ app/models/
 docs/madjestic-ny.html
 build/*.out
 build/*.err
+release-110/

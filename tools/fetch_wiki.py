@@ -16,14 +16,14 @@ def fetch_one(job):
     url = f'https://majestic-rp.wiki/gos-pamyatki/{slug}/{did}'
     tmp = path + '.part'
     for attempt in range(3):
-        r = subprocess.run(['curl.exe', '-sS', '-L', '--compressed', '--max-time', '60', '-A', UA, '-o', tmp, '-w', '%{http_code}', url], capture_output=True, text=True)
+        r = subprocess.run(['curl.exe', '-sS', '-L', '--compressed', '--connect-timeout', '7', '--max-time', '14', '-A', UA, '-o', tmp, '-w', '%{http_code}', url], capture_output=True, text=True)
         code = (r.stdout or '').strip()
         if code == '200' and os.path.exists(tmp) and os.path.getsize(tmp) > 5000:
             err = open(tmp, 'rb').read(400).decode('utf-8', 'ignore')
             if '<html' in err.lower() or '<!doctype' in err.lower():
                 os.replace(tmp, path)
                 return (slug, did, 'ok', os.path.getsize(path))
-        time.sleep(1.5 * (attempt + 1))
+        time.sleep(0.5 * (attempt + 1))
     return (slug, did, 'fail', 0)
 
 if __name__ == '__main__':
@@ -35,7 +35,7 @@ if __name__ == '__main__':
             jobs.append((slug, d['id']))
     print('jobs', len(jobs), flush=True)
     ok = 0; fail = []
-    with ThreadPoolExecutor(max_workers=5) as ex:
+    with ThreadPoolExecutor(max_workers=12) as ex:
         for i, res in enumerate(ex.map(fetch_one, jobs), 1):
             if res[2] in ('ok', 'cached'):
                 ok += 1

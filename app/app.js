@@ -1795,7 +1795,22 @@
     }).join('');
   }
 
+  const SERVER_ORDER = ['New York', 'Detroit', 'Chicago', 'San Francisco', 'Atlanta', 'San Diego', 'Los Angeles', 'Miami', 'Las Vegas', 'Washington', 'Dallas', 'Boston', 'Houston', 'Seattle', 'Phoenix', 'Denver', 'Portland', 'Orlando', 'Memphis'];
+  function renderServerTabs() {
+    const host = $('#serverTabs');
+    if (!host) return;
+    const present = [];
+    for (const doc of LAWS) {
+      if (doc.server && !present.includes(doc.server)) present.push(doc.server);
+    }
+    const ordered = SERVER_ORDER.filter((s) => present.includes(s));
+    for (const s of present) if (!ordered.includes(s)) ordered.push(s);
+    if (state.server !== 'all' && !ordered.includes(state.server)) state.server = 'all';
+    host.innerHTML = '<button class="chip' + (state.server === 'all' ? ' active' : '') + '" data-server="all">Все серверы</button>' +
+      ordered.map((s) => '<button class="chip' + (state.server === s ? ' active' : '') + '" data-server="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>').join('');
+  }
   function renderLawsList() {
+    renderServerTabs();
     const host = $('#lawsList');
     const list = LAWS.filter((d) => state.server === 'all' || d.server === state.server);
     host.innerHTML = list.map((doc) => {

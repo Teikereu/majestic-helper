@@ -63,46 +63,63 @@ const DIM = 384;
 const MAX_TOKENS = 256;
 const matrix = new Float32Array(items.length * DIM);
 
-async function embedPassage(text, index) {
-  const enc = tokenizer.encode(`passage: ${text}`);
-  let ids = (enc.ids || []).slice(0, MAX_TOKENS);
-  let mask = (enc.attention_mask || ids.map(() => 1)).slice(0, MAX_TOKENS);
-  if (!ids.length) ids = [0];
-  if (!mask.length) mask = [1];
-  const len = ids.length;
+const BATCH = 16;
+async function embedBatch(texts, startIndex) {
+  const enc = texts.map((t) => {
+    const r = tokenizer.encode(`passage: ${t}`);
+    let ids = (r.ids || []).slice(0, MAX_TOKENS);
+    let mask = (r.attention_mask || ids.map(() => 1)).slice(0, MAX_TOKENS);
+    if (!ids.length) ids = [0];
+    if (!mask.length) mask = [1];
+    return { ids, mask };
+  });
+  const num = enc.length;
+  const maxLen = Math.max(1, ...enc.map((s) => s.ids.length));
+  const batchIds = new Int32Array(num * maxLen).fill(1);
+  const batchMask = new Int32Array(num * maxLen);
+  for (let i = 0; i < num; i += 1) {
+    const seg = enc[i];
+    for (let j = 0; j < maxLen; j += 1) {
+      const idx = i * maxLen + j;
+      if (j < seg.ids.length) { batchIds[idx] = seg.ids[j]; batchMask[idx] = seg.mask[j]; }
+    }
+  }
   const feeds = {
-    input_ids: new ort.Tensor('int64', BigInt64Array.from(ids.map((x) => BigInt(x))), [1, len]),
-    attention_mask: new ort.Tensor('int64', BigInt64Array.from(mask.map((x) => BigInt(x))), [1, len]),
-    token_type_ids: new ort.Tensor('int64', new BigInt64Array(len), [1, len]),
+    input_ids: new ort.Tensor('int64', BigInt64Array.from(batchIds, (x) => BigInt(x)), [num, maxLen]),
+    attention_mask: new ort.Tensor('int64', BigInt64Array.from(batchMask, (x) => BigInt(x)), [num, maxLen]),
+    token_type_ids: new ort.Tensor('int64', new BigInt64Array(num * maxLen), [num, maxLen]),
   };
   const out = await session.run(feeds);
   const key = session.outputNames[0];
   const data = out[key].data;
   const dim = out[key].dims[2] || DIM;
-  const vec = new Float32Array(dim);
-  let count = 0;
-  for (let i = 0; i < len; i += 1) {
-    if (!mask[i]) continue;
-    count += 1;
-    const off = i * dim;
-    for (let j = 0; j < dim; j += 1) vec[j] += data[off + j];
+  for (let i = 0; i < num; i += 1) {
+    const seg = enc[i];
+    const segLen = seg.ids.length;
+    const vec = new Float32Array(dim);
+    let count = 0;
+    for (let j = 0; j < segLen; j += 1) {
+      if (!seg.mask[j]) continue;
+      count += 1;
+      const off = (i * maxLen + j) * dim;
+      for (let k = 0; k < dim; k += 1) vec[k] += data[off + k];
+    }
+    const denom = count || 1;
+    let norm = 0;
+    for (let k = 0; k < dim; k += 1) { vec[k] /= denom; norm += vec[k] * vec[k]; }
+    norm = Math.sqrt(norm) || 1;
+    const base = (startIndex + i) * DIM;
+    for (let k = 0; k < dim; k += 1) matrix[base + k] = vec[k] / norm;
   }
-  let norm = 0;
-  const denom = count || 1;
-  for (let j = 0; j < dim; j += 1) {
-    vec[j] /= denom;
-    norm += vec[j] * vec[j];
-  }
-  norm = Math.sqrt(norm) || 1;
-  const base = index * DIM;
-  for (let j = 0; j < dim; j += 1) matrix[base + j] = vec[j] / norm;
 }
 
 const started = Date.now();
-for (let i = 0; i < items.length; i += 1) {
-  await embedPassage(items[i].text, i);
-  if ((i + 1) % 500 === 0 || i === items.length - 1) {
-    console.log(`${i + 1}/${items.length} (${((Date.now() - started) / 1000).toFixed(0)}s)`);
+for (let i = 0; i < items.length; i += BATCH) {
+  const chunk = items.slice(i, i + BATCH);
+  await embedBatch(chunk.map((it) => it.text), i);
+  const done = Math.min(i + BATCH, items.length);
+  if (done % 500 === 0 || done === items.length || done < BATCH) {
+    console.log(`${done}/${items.length} (${((Date.now() - started) / 1000).toFixed(0)}s)`);
   }
 }
 
