@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://files.fletcher-wiki.com; connect-src 'self'; font-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majestic Helper — правила и законы Majestic RP</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="brand-symbols" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <defs>
+    <linearGradient id="brandBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b0a0d"/>
+      <stop offset="0.55" stop-color="#1a090b"/>
+      <stop offset="1" stop-color="#0a0506"/>
+    </linearGradient>
+    <linearGradient id="brandStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef4444"/>
+      <stop offset="1" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="brandCheck" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#dc2626"/>
+      <stop offset="0.55" stop-color="#f87171"/>
+      <stop offset="1" stop-color="#fecaca"/>
+    </linearGradient>
+  </defs>
+  <symbol id="brandMark" viewBox="0 0 48 48">
+    <rect x="1.4" y="1.4" width="45.2" height="45.2" rx="12.2" fill="url(#brandBg)" stroke="url(#brandStroke)" stroke-width="1.6"/>
+    <rect x="12.2" y="10.6" width="7.8" height="26.8" rx="3.9" fill="none" stroke="#fff1f0" stroke-width="2.3"/>
+    <rect x="28" y="10.6" width="7.8" height="26.8" rx="3.9" fill="none" stroke="#fff1f0" stroke-width="2.3"/>
+    <path d="M10.6 24.4 L19.3 32.2 L36.4 12.6" fill="none" stroke="url(#brandCheck)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#brandMark"/></svg></span>
+
+      <div class="brand-text">
+        <b>Majestic</b>
+        <span><i>Helper</i> · RP</span>
+      </div>
+    </div>
+
+    <div class="nav-label">Разделы</div>
+    <nav class="rail">
+      <button class="rail-btn active" data-view="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>
+        <span>Главная</span>
+      </button>
+      <button class="rail-btn" data-view="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Поиск</span>
+      </button>
+      <button class="rail-btn" data-view="rules">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5v14c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2v-14c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v14"/></svg>
+        <span>Правила</span>
+      </button>
+      <button class="rail-btn" data-view="laws">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-2.5 6.5a3 3 0 006 0L5 7zM19 7l-2.5 6.5a3 3 0 006 0L19 7z"/></svg>
+        <span>Законы</span>
+      </button>
+      <button class="rail-btn" data-view="terms">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span>Термины</span>
+      </button>
+      <button class="rail-btn" data-view="ai">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+        <span>ИИ-разбор</span>
+      </button>
+      <button class="rail-btn" data-view="practice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/><path d="m14 17 1.6 1.6L19 15"/></svg>
+        <span>Практика</span>
+      </button>
+      <button class="rail-btn" data-view="wheel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M13 6v12"/></svg>
+        <span>Колесо удачи</span>
+      </button>
+      <button class="rail-btn" data-view="bp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2.5 2.5 0 002.2 3.5h9.6A2.5 2.5 0 0019 18l-5-9V3"/><path d="M7.5 15h9"/></svg>
+        <span>Опыт и распыление</span>
+      </button>
+    </nav>
+
+    <div class="rail-spacer"></div>
+
+    <button class="rail-btn" id="calcRailBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8 7.5h8M8 11h2M12 11h2M16 11h.01M8 14.5h2M12 14.5h2M16 14.5h.01M8 18h6"/></svg>
+      <span>Калькулятор наказания</span>
+    </button>
+
+    <button class="rail-btn settings-btn" id="settingsBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      <span>Настройки</span>
+    </button>
+
+    <div class="sidebar-foot">
+      <span>В базе</span>
+      <b id="dbStat">—</b>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="mini-brand" aria-hidden="true">
+        <span class="mini-brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#brandMark"/></svg></span>
+        <span class="mini-brand-text">Helper <i>мини</i></span>
+      </div>
+      <div class="topbar-title" id="sectionTitle">Главная</div>
+      <div class="topbar-hint" id="topbarHint"><kbd>Ctrl</kbd><kbd>K</kbd> поиск</div>
+      <div class="tb-actions">
+        <button class="tb-btn mini-only" id="capsuleBtn" title="Свернуть в капсулу">
+          <svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3"/><path d="M7.5 12h2M14.5 12h2"/></svg>
+        </button>
+        <button class="tb-btn" id="compactBtn" title="Мини-режим поверх игры">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M8 12h4M8 15h7"/></svg>
+        </button>
+        <button class="tb-btn" id="pinBtn" title="Поверх всех окон">
+          <svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-3.2 1.1-3.8 3.8-.9 4.6-3-3-4.6 2.6 2.6-4.6-3-3 4.6-.9 3.8-3.8z"/></svg>
+        </button>
+        <button class="tb-btn" id="minBtn" title="Свернуть"><svg viewBox="0 0 24 24"><path d="M5.5 12h13"/></svg></button>
+        <button class="tb-btn" id="maxBtn" title="Развернуть"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg></button>
+        <button class="tb-btn close" id="closeBtn" title="Свернуть в трей"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <section class="view active" id="view-home">
+        <div class="update-banner-wrap" id="updateBanner" hidden>
+          <div class="update-banner">
+            <span class="ub-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>
+            </span>
+            <div class="ub-copy">
+              <div class="ub-title-row">
+                <b id="updateBannerTitle">Доступно обновление</b>
+                <span class="ub-ver" id="updateBannerVersion" hidden></span>
+              </div>
+              <span id="updateBannerText">Вышла новая версия приложения.</span>
+              <div class="update-progress" id="updateBannerProgress" hidden><span></span><div class="track"><div class="bar"></div></div></div>
+            </div>
+            <div class="ub-actions">
+              <button class="btn primary small" id="updateBannerBtn">Обновить</button>
+              <button class="ub-link" id="updateBannerNotesBtn">Что изменилось</button>
+            </div>
+            <button class="ub-close" id="updateBannerClose" title="Скрыть">×</button>
+          </div>
+          <div class="ub-notes" id="updateBannerNotes" hidden><p id="updateBannerNotesText"></p></div>
+        </div>
+        <div id="homeContent"></div>
+      </section>
+
+      <section class="view" id="view-search">
+        <div class="search-wrap">
+          <div class="search-box">
+            <svg class="s-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="q" type="text" autocomplete="off" spellcheck="false"
+              placeholder="Пункт, статья или ситуация — например, 5.1 или «ограбили на спавне»">
+            <button class="mic-btn" id="micBtn" title="Голосовой поиск — Ctrl+Shift+Space">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M9 21h6"/></svg>
+            </button>
+          </div>
+          <div class="chips" id="filterChips">
+            <button class="chip active" data-filter="all">Всё</button>
+            <button class="chip" data-filter="rules">Правила</button>
+            <button class="chip" data-filter="laws">Законы</button>
+            <button class="chip" data-filter="kutuz">New York</button>
+          </div>
+          <div class="meta-row">
+            <div class="meta" id="searchMeta">Номер пункта, статья закона или описание ситуации.</div>
+            <button class="link" id="calcOpen2">Калькулятор наказания</button>
+          </div>
+        </div>
+        <div class="results" id="results"></div>
+      </section>
+
+      <section class="view" id="view-rules">
+        <div class="view-head">
+          <div>
+            <span class="kicker">Документы</span>
+            <h1>Правила проекта</h1>
+            <p class="sub">Официальные правила проекта Majestic RP: общие, криминальные организации, государственные организации и дополнительные серверные правила.</p>
+          </div>
+          <button class="btn ghost" id="rulesSearchBtn">Искать по правилам</button>
+        </div>
+        <div class="doc-grid" id="rulesList"></div>
+      </section>
+
+      <section class="view" id="view-laws">
+        <div class="view-head">
+          <div>
+            <span class="kicker">Кодексы и законы</span>
+            <h1>Законодательная база</h1>
+            <p class="sub">Кодексы, законы и уставы серверов New York и Detroit. База обновляется с вики Majestic RP.</p>
+          </div>
+          <div class="head-actions">
+            <span class="badge soft" id="lawsSyncState">Проверка базы: ежедневно</span>
+            <button class="btn ghost small" id="lawsUpdateBtn" title="Проверить и обновить базу законов">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 6.3"/><path d="M4 5v5h5"/></svg>
+              Обновить базу законов
+            </button>
+          </div>
+        </div>
+        <div class="servers" id="serverTabs">
+          <button class="chip" data-server="all">Все серверы</button>
+          <button class="chip active" data-server="New York">New York</button>
+          <button class="chip" data-server="Detroit">Detroit</button>
+        </div>
+        <div class="progress" id="lawsProgress" hidden><div class="bar"></div><span></span></div>
+        <div class="doc-grid" id="lawsList"></div>
+      </section>
+
+      <section class="view" id="view-terms">
+        <div class="view-head">
+          <div>
+            <span class="kicker">Словарь</span>
+            <h1>RP-термины</h1>
+            <p class="sub">DM, DB, NLR, MG, NonRP, FearRP и другие обозначения — коротко и с примерами.</p>
+          </div>
+          <span class="badge soft" id="termsCount">—</span>
+        </div>
+        <div class="practice-search terms-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="termsQ" type="text" autocomplete="off" spellcheck="false" placeholder="Например, DM, NLR или FearRP">
+        </div>
+        <div class="terms-grid" id="termsList"></div>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="view-head">
+          <div>
+            <span class="kicker">Реальные решения</span>
+            <h1>Практика администрации</h1>
+            <p class="sub">Разобранные жалобы с форума: кто наказан, где отказали и каких доказательств не хватило.</p>
+          </div>
+          <span class="badge soft" id="practiceCount">—</span>
+        </div>
+        <div class="practice-tools">
+          <div class="practice-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="practiceQ" type="text" autocomplete="off" spellcheck="false" placeholder="Ник, пункт правила или суть жалобы">
+          </div>
+          <div class="chips" id="practiceOutcome">
+            <button class="chip active" data-outcome="all">Все</button>
+            <button class="chip" data-outcome="punished">Наказан</button>
+            <button class="chip" data-outcome="rejected">Отказ</button>
+          </div>
+        </div>
+        <div class="cases" id="practiceList"></div>
+      </section>
+
+      <section class="view" id="view-wheel">
+        <div class="view-head">
+          <div>
+            <span class="kicker">Таймер</span>
+            <h1>Колесо удачи</h1>
+            <p class="sub">Отметьте, когда прокрутили колесо — приложение напомнит, когда оно снова станет доступно.</p>
+          </div>
+        </div>
+        <div class="wheel-layout">
+          <div class="wheel-card" id="wheelCard">
+            <div class="wheel-ring" id="wheelRing" style="--p:0%">
+              <div class="wheel-ring-inner">
+                <span class="wheel-state" id="wheelState">Свободно</span>
+                <b class="wheel-time" id="wheelTime">—</b>
+                <span class="wheel-sub" id="wheelSub">Запустите таймер после прокрутки</span>
+              </div>
+            </div>
+            <div class="wheel-foot">
+              <span id="wheelFoot">Таймер сохраняется между запусками</span>
+              <button class="link" id="wheelCancel" hidden>Сбросить</button>
+            </div>
+          </div>
+          <div class="wheel-panel">
+            <div class="set-card">
+              <h4>Быстрый запуск</h4>
+              <div class="wheel-presets">
+                <button class="wheel-preset" data-wheel-hours="6">
+                  <span class="wp-ico">6ч</span>
+                  <b>6 часов</b>
+                  <span>Обычный аккаунт</span>
+                </button>
+                <button class="wheel-preset premium" data-wheel-hours="4">
+                  <span class="wp-ico">4ч</span>
+                  <b>4 часа <em>Premium</em></b>
+                  <span>После 35 дней подписки</span>
+                </button>
+              </div>
+              <label class="wheel-bonus">
+                <input type="checkbox" id="wheelBonus">
+                <span><b>У меня открыт бонус 4 часа</b><em>Premium активна больше 35 дней</em></span>
+              </label>
+            </div>
+            <div class="set-card">
+              <h4>Своё время</h4>
+              <div class="wheel-custom">
+                <label>Часы<input id="wheelHours" type="number" min="0" max="72" value="6"></label>
+                <label>Минуты<input id="wheelMinutes" type="number" min="0" max="59" value="0"></label>
+                <button class="btn primary" id="wheelStart">Запустить</button>
+              </div>
+              <p class="hint">Выберите время после прокрутки — уведомление придёт, когда таймер закончится.</p>
+            </div>
+            <div class="set-card wheel-tip">
+              <h4>Подсказка</h4>
+              <p>Обычно колесо доступно раз в 6 часов. Бонус с кулдауном 4 часа открывается после 35 дней активной Premium-подписки — отметьте его галочкой выше.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-bp">
+        <div class="view-head">
+          <div>
+            <span class="kicker">Зимний пропуск</span>
+            <h1>Опыт и распыление</h1>
+            <p class="sub">Посчитайте, дойдёте ли до нужного уровня и сколько опыта даст распыление наград пропуска.</p>
+          </div>
+        </div>
+        <div class="bp-layout">
+          <div class="bp-top">
+          <div class="bp-form">
+            <div class="bp-card">
+              <div class="bp-card-head">
+                <span class="bp-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3.2M12 18.8V22M2 12h3.2M18.8 12H22"/></svg></span>
+                <div><h4>Цель и прогресс</h4><p>Откуда начинаете и какой уровень нужен</p></div>
+              </div>
+              <div class="bp-grid bp-grid-3">
+                <label>Текущий уровень<input id="bpCurrent" type="number" min="0" max="500" value="0"></label>
+                <label>Опыт на уровне<input id="bpCurrentXp" type="number" min="0" max="20000" value="0"></label>
+                <label>Желаемый уровень<input id="bpTarget" type="number" min="1" max="500" value="100"></label>
+              </div>
+            </div>
+            <div class="bp-card">
+              <div class="bp-card-head">
+                <span class="bp-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+                <div><h4>Сервер и игровое время</h4><p>Сколько дней играете и на каком сервере</p></div>
+              </div>
+              <div class="bp-grid bp-grid-2">
+                <label>Сервер
+                  <select id="bpServer">
+                    <option value="1">Арбатский</option>
+                    <option value="1">Тверской</option>
+                    <option value="1">New York</option>
+                    <option value="1.4">Пресненский ×1.4</option>
+                  </select>
+                </label>
+                <label>Дней игры<input id="bpDays" type="number" min="0" max="365" value="80"></label>
+                <label>Часов в день
+                  <select id="bpHours">
+                    <option value="500">3 часа — 500 XP</option>
+                    <option value="1000">5 часов — 1000 XP</option>
+                  </select>
+                </label>
+                <label>Часы с пряником<input id="bpGinger" type="number" min="0" max="24" value="0"></label>
+              </div>
+            </div>
+            <div class="bp-card">
+              <div class="bp-card-head">
+                <span class="bp-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+                <div><h4>Источники опыта</h4><p>Ежедневные, недельные и бонусные начисления</p></div>
+              </div>
+              <div class="bp-grid bp-grid-2">
+                <label>PayDay в день<input id="bpPayday" type="number" min="0" max="20" value="0"></label>
+                <label>Задания в день, XP<input id="bpDaily" type="number" min="0" max="100000" step="100" value="10200"></label>
+                <label>Недельные: выполнено<input id="bpWeekDone" type="number" min="0" max="13" value="0"></label>
+                <label>Недельные: план<input id="bpWeekPlan" type="number" min="0" max="13" value="13"></label>
+                <label class="bp-span">Доп. опыт<input id="bpExtra" type="number" min="0" max="2000000" step="100" value="0"></label>
+              </div>
+              <label class="bp-check"><input type="checkbox" id="bpRoyal"><span><b>Королевский опыт</b><small>+300 000 XP к расчёту</small></span></label>
+            </div>
+          </div>
+          <aside class="bp-result">
+            <div class="bp-total">
+              <span>Уровень будет</span>
+              <b id="bpFinalLevel">0</b>
+              <em id="bpFinalNote">до цели далеко</em>
+              <div class="bp-goalbar" title="Прогресс к цели"><span id="bpGoalFill"></span></div>
+            </div>
+            <div class="bp-stats">
+              <div><span>Получите опыта</span><b id="bpGain">0</b></div>
+              <div><span>Осталось до цели</span><b id="bpRemain">0</b></div>
+              <div><span>Докупка уровня</span><b id="bpBuy">0</b><em>монет</em></div>
+            </div>
+            <div class="bp-breakdown" id="bpBreakdown"></div>
+          </aside>
+          </div>
+          <div class="bp-card bp-spray-card">
+            <div class="bp-card-head">
+              <span class="bp-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1.5"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-1.5-4-6-4-6-1.5S10 8 12 8zM12 8c1.5-4 6-4 6-1.5S14 8 12 8z"/></svg></span>
+              <div><h4>Распыление наград</h4><p>Отметьте награды выше текущего уровня — их опыт прибавится к расчёту</p></div>
+            </div>
+            <div class="bp-spray-head">
+              <input id="bpSpraySearch" type="text" autocomplete="off" placeholder="Поиск предмета">
+              <button class="link" id="bpSprayClear">Сбросить</button>
+            </div>
+            <div class="bp-carousel">
+              <button class="bp-nav prev" id="bpPrev" type="button" aria-label="Предыдущий предмет"></button>
+              <div class="bp-stage" id="bpSprayList"></div>
+              <button class="bp-nav next" id="bpNext" type="button" aria-label="Следующий предмет"></button>
+            </div>
+            <div class="bp-carousel-meta"><span id="bpCounter">0 / 0</span><span>Листайте стрелками или кликом по карточке</span></div>
+            <div class="bp-spray-foot"><span id="bpSprayInfo">Ничего не выбрано</span><b id="bpSprayXp">0 XP</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-ai">
+        <div class="view-head">
+          <div>
+            <span class="kicker">Локальный ИИ</span>
+            <h1>Разбор ситуации</h1>
+            <p class="sub">Опишите, что произошло. Помощник сопоставит ситуацию с правилами и покажет возможные нарушения.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn ghost" id="calcOpenBtn">Калькулятор</button>
+            <button class="btn ghost" id="templateBtn">Шаблон жалобы</button>
+            <span class="badge soft">Работает офлайн</span>
+          </div>
+        </div>
+
+        <div class="ai-box">
+          <textarea id="aiInput" rows="5" placeholder="Например: ехал на машине, меня подрезали, я вышел и застрелил водителя без отыгровки. Потом вернулся на место смерти и убил ещё раз."></textarea>
+          <div class="ai-actions">
+            <div class="examples" id="aiExamples">
+              <button class="link" data-ex="Меня ограбили на спавне, я вышел из игры, чтобы не отдавать деньги.">ограбление на спавне</button>
+              <button class="link" data-ex="Сотрудник ГИБДД остановил меня без причины и выписал штраф, хотя я ничего не нарушал.">действия ГИБДД</button>
+              <button class="link" data-ex="Друг сказал в дискорде, где стоит мой персонаж, я приехал и убил его.">инфа из дискорда</button>
+            </div>
+            <button class="btn primary" id="aiRun">
+              Разобрать
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="aiResult" class="ai-result"></div>
+      </section>
+
+      <section class="view" id="view-reader">
+        <div class="reader-bar">
+          <button class="btn ghost small" id="readerBack">← Назад</button>
+          <div class="reader-title" id="readerTitle"></div>
+          <button class="btn ghost small" id="readerOpen" title="Открыть источник">Источник ↗</button>
+        </div>
+        <div class="reader" id="readerBody"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="mini-capsule" id="miniCapsule" hidden>
+  <span class="mc-logo" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#brandMark"/></svg></span>
+  <span class="mc-text" id="capsuleText">Спросить голосом</span>
+  <button class="mc-btn" id="capsuleMic" title="Голосовой вопрос"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M9 21h6"/></svg></button>
+  <button class="mc-btn" id="capsuleExpand" title="Развернуть"><svg viewBox="0 0 24 24"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg></button>
+</div>
+
+<div class="modal" id="feedbackModal" hidden>
+  <div class="modal-card whatsnew-card" style="text-align:left">
+    <div class="modal-head">
+      <h3>Обратная связь</h3>
+      <button class="tb-btn" id="feedbackClose" title="Закрыть"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <p class="hint">Напиши идею, баг или вопрос — сообщение придёт разработчику в Telegram.</p>
+    <textarea id="fbText" rows="4" placeholder="Ваше сообщение…" style="width:100%;margin:8px 0;padding:10px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(0,0,0,.2);color:var(--text);font:inherit;resize:vertical"></textarea>
+    <input id="fbContact" placeholder="Контакт для ответа (необязательно: @username, Discord, ник)" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(0,0,0,.2);color:var(--text);font:inherit">
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="fbSend">Отправить</button></div>
+  </div>
+</div>
+
+<div class="modal" id="privacyModal" hidden>
+  <div class="modal-card whatsnew-card" style="text-align:left">
+    <div class="modal-head">
+      <h3>Политика конфиденциальности</h3>
+      <button class="tb-btn" id="privacyClose" title="Закрыть"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="set-text" style="max-height:52vh;overflow:auto;line-height:1.55;user-select:text;font-size:12.5px">
+      <p><b>Политика конфиденциальности и обработки персональных данных</b> разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и меры защиты персональных данных пользователей приложения Majestic Helper.</p>
+      <p><b>1. Оператор.</b> Оператором обработки данных выступает разработчик приложения Majestic Helper. Контакт для обращений по вопросам персональных данных: Telegram @teikerrr.</p>
+      <p><b>2. Какие данные обрабатываются.</b> Настройки приложения, избранное, история поиска, таймеры и ключ привязки Telegram хранятся локально на устройстве пользователя. Голосовая запись обрабатывается локально моделью Whisper и не передаётся оператору. Если пользователь подключает Telegram-бота, обрабатываются Telegram chat id, username, активные таймеры и сообщения, отправленные боту; при отправке формы «Обратная связь» — текст сообщения и указанный пользователем контакт.</p>
+      <p><b>3. Цели обработки.</b> Предоставление функций приложения, отправка уведомлений о рестарте сервера и окончании таймеров, обработка обращений обратной связи, обеспечение работы и безопасности сервиса.</p>
+      <p><b>4. Правовые основания.</b> Обработка осуществляется с согласия субъекта персональных данных, выражаемого при подключении Telegram-бота или отправке формы обратной связи (п. 1 ч. 1 ст. 6 Федерального закона № 152-ФЗ), а также в целях исполнения функций, заявленных пользователем.</p>
+      <p><b>5. Порядок и сроки обработки.</b> Данные Telegram-бота хранятся на хостинге bothost.tech и обрабатываются только для отправки уведомлений и обратной связи. Передача данных третьим лицам осуществляется только в объёме, необходимом для работы Telegram и хостинга; данные не продаются и не используются для рекламы. Срок хранения — до отключения Telegram или удаления данных по обращению пользователя.</p>
+      <p><b>6. Права субъекта.</b> Пользователь вправе получить информацию об обработке своих данных, потребовать их уточнения, блокирования или удаления, отозвать согласие, направив обращение на @teikerrr. Отключить Telegram можно в настройках приложения.</p>
+      <p><b>7. Меры защиты.</b> Применяются организационные и технические меры: локальное хранение данных приложения, HTTPS при обмене с ботом, ограничение доступа к данным бота и хостинга.</p>
+      <p><b>8. Заключительные положения.</b> Политика может обновляться вместе с приложением; актуальная редакция доступна в разделе «О программе». Использование функций Telegram и обратной связи означает согласие с настоящей Политикой.</p>
+    </div>
+    <button class="btn primary" id="privacyOk" style="width:100%;justify-content:center;margin-top:14px">Понятно</button>
+  </div>
+</div>
+
+<div class="modal" id="voiceModal" hidden>
+  <div class="modal-card voice-card">
+    <div class="voice-orb" id="voiceOrb">
+      <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M9 21h6"/></svg>
+    </div>
+    <h3 id="voiceTitle">Говорите…</h3>
+    <p class="voice-hint" id="voiceHint">Назовите пункт или опишите ситуацию. Нажмите «Остановить», когда закончите.</p>
+    <div class="voice-wave" id="voiceWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="voice-actions">
+      <button class="btn primary" id="voiceStop">Остановить и распознать</button>
+      <button class="btn ghost" id="voiceCancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card settings-card">
+    <div class="modal-head">
+      <div class="set-head-copy">
+        <span class="set-head-ico" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#brandMark"/></svg></span>
+        <div>
+          <h3>Настройки</h3>
+          <p>Интерфейс, голос, клавиши и обновления</p>
+        </div>
+      </div>
+      <button class="tb-btn" id="settingsClose"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="settings-shell">
+      <nav class="settings-nav" aria-label="Разделы настроек">
+        <div class="settings-nav-title">Разделы</div>
+        <button class="set-tab active" data-set-tab="general">
+          <span class="set-tab-ico"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+          <span class="set-tab-label">Основное</span>
+        </button>
+        <button class="set-tab" data-set-tab="voice">
+          <span class="set-tab-ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M9 21h6"/></svg></span>
+          <span class="set-tab-label">Голосовой поиск</span>
+        </button>
+        <button class="set-tab" data-set-tab="mini">
+          <span class="set-tab-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M8 12h4M8 15h7"/></svg></span>
+          <span class="set-tab-label">Мини-режим</span>
+        </button>
+        <button class="set-tab" data-set-tab="keys">
+          <span class="set-tab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></svg></span>
+          <span class="set-tab-label">Горячие клавиши</span>
+        </button>
+        <button class="set-tab" data-set-tab="telegram">
+          <span class="set-tab-ico"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l5 2 2 5 3-4 5 4z"/></svg></span>
+          <span class="set-tab-label">Telegram</span>
+        </button>
+        <button class="set-tab" data-set-tab="updates">
+          <span class="set-tab-ico"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg></span>
+          <span class="set-tab-label">Обновления</span>
+          <span class="set-dot" id="setUpdateDot" hidden></span>
+        </button>
+        <button class="set-tab" data-set-tab="about">
+          <span class="set-tab-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></span>
+          <span class="set-tab-label">О программе</span>
+        </button>
+      </nav>
+      <div class="settings-body">
+        <section class="set-pane active" data-set-pane="general">
+          <div class="set-card">
+            <h4>Интерфейс</h4>
+            <div class="set-line">
+              <div class="set-copy"><b>Тема</b><span id="themeCurrent">Красная · тёмная</span></div>
+              <button class="btn ghost small" id="themeBtn">Светлая тема</button>
+            </div>
+            <div class="theme-presets" id="themePresets" role="radiogroup" aria-label="Темы"></div>
+            <div class="theme-custom">
+              <button type="button" class="theme-picker-btn" id="themePickBtn"><span class="theme-picker-dot" id="themePickDot"></span>Выбрать цвет…</button>
+              <label class="theme-hex-field"><span>HEX</span><input id="themeAccentHex" type="text" value="#ef4444" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#ef4444"></label>
+              <button class="btn ghost small" id="themeResetColor">Сбросить</button>
+              <div class="theme-swatches" id="themeSwatches" aria-label="Быстрые цвета"></div>
+              <div class="theme-custom-copy"><b>Свой цвет</b><span>Любой цвет акцента — кнопки, меню и подсветка подстроятся под него.</span></div>
+              <input type="color" id="themeAccent" value="#ef4444" aria-label="Свой цвет акцента">
+            </div>
+            <div class="set-line">
+              <div class="set-copy"><b>Масштаб</b><span>Размер элементов</span></div>
+              <div class="zoom-group" aria-label="Масштаб">
+                <button class="btn ghost small" id="zoomOut">A−</button>
+                <span id="zoomValue">100%</span>
+                <button class="btn ghost small" id="zoomIn">A+</button>
+              </div>
+            </div>
+            <div class="set-line">
+              <div class="set-copy"><b>Новогодний снег</b><span>Лёгкий снегопад на фоне</span></div>
+              <button class="toggle" id="snowToggle" role="switch" aria-checked="true"><span></span></button>
+            </div>
+          </div>
+          <div class="set-card">
+            <h4>Discord Rich Presence</h4>
+            <p class="hint">Статус «Играет в Majestic Helper» в профиле Discord со ссылкой на проект в строке статуса.</p>
+            <div class="set-line">
+              <div class="set-copy"><b>Показывать статус</b><span id="discordStatus">Не подключено</span></div>
+              <button class="toggle" id="discordToggle" role="switch" aria-checked="false"><span></span></button>
+            </div>
+            <div class="row">
+              <button class="btn ghost small" id="discordSave">Применить</button>
+            </div>
+            <p class="hint">Application ID уже встроен в Majestic Helper — вводить ничего не нужно. Включай переключатель и статус появится в профиле Discord.</p>
+          </div>
+          <div class="set-card">
+            <h4>База знаний</h4>
+            <div class="set-line">
+              <div class="set-copy"><b id="dataVersion">Версия базы —</b><span id="dataStatus">Правила и законы хранятся локально</span></div>
+              <button class="btn ghost small" id="dataUpdateBtn">Обновить базу</button>
+            </div>
+            <div class="set-line">
+              <div class="set-copy"><b>Законы</b><span id="lawsStatus">Проверяется раз в день автоматически</span></div>
+              <button class="btn ghost small" id="dataLawsBtn">Обновить законы</button>
+            </div>
+            <div class="progress" id="dataProgress" hidden><div class="bar"></div><span></span></div>
+            <p class="hint">Правила — с форума, законы — с вики. Нужен интернет.</p>
+            <div class="set-line">
+              <div class="set-copy"><b>Что изменилось в правилах</b><span>Последние добавленные и изменённые пункты</span></div>
+              <button class="link" id="rulesDiffBtn">Открыть</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="set-pane" data-set-pane="mini">
+          <div class="set-card">
+            <h4>Мини-режим поверх игры</h4>
+            <p class="hint">Размер, прозрачность, позиция и шрифт компактного окна.</p>
+            <label class="set-field">Ширина: <b id="miniWidthVal">520 px</b>
+              <input type="range" id="miniWidth" min="360" max="760" step="10" value="520">
+            </label>
+            <label class="set-field">Высота: <b id="miniHeightVal">760 px</b>
+              <input type="range" id="miniHeight" min="420" max="950" step="10" value="760">
+            </label>
+            <label class="set-field">Прозрачность: <b id="miniOpacityVal">96%</b>
+              <input type="range" id="miniOpacity" min="60" max="100" step="2" value="96">
+            </label>
+            <label class="set-field">Размер шрифта: <b id="miniFontVal">14 px</b>
+              <input type="range" id="miniFont" min="12" max="20" step="1" value="14">
+            </label>
+            <label class="set-field">Позиция окна
+              <select id="miniPosition">
+                <option value="top-right">Сверху справа</option>
+                <option value="top-left">Сверху слева</option>
+                <option value="bottom-right">Снизу справа</option>
+                <option value="bottom-left">Снизу слева</option>
+                <option value="center">По центру</option>
+              </select>
+            </label>
+            <button class="btn ghost small" id="miniReset">Сбросить настройки мини-режима</button>
+          </div>
+        </section>
+
+        <section class="set-pane" data-set-pane="voice">
+          <div class="set-card">
+            <h4>Голосовой поиск</h4>
+            <p class="set-state" id="voiceStatusText">Проверяю модуль…</p>
+            <label class="set-field">Голосовая модель
+              <select id="modelSelect">
+                <option value="base">base — быстрый голосовой поиск, ~148 МБ</option>
+              </select>
+            </label>
+            <button class="btn primary" id="voiceInstall">Скачать голосовой модуль (~148 МБ)</button>
+            <div class="progress" id="voiceProgress" hidden><div class="bar"></div><span></span></div>
+            <p class="hint">Скачивается один раз (~148 МБ), после этого голосовой поиск работает без интернета.</p>
+          </div>
+        </section>
+
+        <section class="set-pane" data-set-pane="keys">
+          <div class="set-card">
+            <div class="set-card-head">
+              <h4>Горячие клавиши</h4>
+              <span class="hint">Нажмите на сочетание, чтобы изменить</span>
+            </div>
+            <div class="hk-list" id="hotkeyList"></div>
+            <p class="hint" id="hkHint">Можно клавишу или кнопку мыши 4/5. Для глобальных — Ctrl/Alt/Win, F1–F24 или мышь. Esc — отмена.</p>
+            <p class="hint">Если игра запущена от администратора, запустите приложение тоже от администратора.</p>
+          </div>
+        </section>
+
+        <section class="set-pane" data-set-pane="telegram">
+          <div class="set-card">
+            <h4>Уведомления в Telegram</h4>
+            <p class="set-state" id="tgStatus">Проверяю подключение…</p>
+            <p class="hint">Бот @majestic_helper_bot работает круглосуточно: присылает уведомления о рестарте в 07:00 МСК, окончании наказаний и принимает обращения.</p>
+            <div class="row">
+              <button class="btn primary small" id="tgConnect">Включить уведомления в Telegram</button>
+              <button class="btn ghost small" id="tgTest" hidden>Отправить тест</button>
+              <button class="btn ghost small" id="tgDisconnect" hidden>Отключить</button>
+            </div>
+            <div id="tgPending" hidden>
+              <p class="hint" style="margin:10px 0 6px">Открой Telegram и нажми «Запустить» в боте. Если Telegram на ПК не открывается — скопируй код и отправь его боту вручную:</p>
+              <div id="tgCode" style="margin:8px 0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:rgba(0,0,0,.22);font:600 15px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;word-break:break-all;user-select:text;text-align:center"></div>
+              <div class="row">
+                <button class="btn primary small" id="tgOpen">Открыть Telegram</button>
+                <button class="btn ghost small" id="tgCopy">Скопировать /start код</button>
+              </div>
+              <p class="hint">Вручную в Telegram отправь боту сообщение: <code id="tgCmd">/start ...</code></p>
+            </div>
+            <p class="hint">При подключении откроется Telegram — нажми «Запустить» в боте, привязка произойдёт автоматически.</p>
+          </div>
+        </section>
+
+        <section class="set-pane" data-set-pane="updates">
+          <div class="set-card">
+            <h4>Версия приложения</h4>
+            <div class="set-line">
+              <div class="set-copy"><b id="appVersionText">Версия —</b><span id="appUpdateStatus">Проверка не запускалась</span></div>
+              <button class="btn ghost small" id="appUpdateCheck">Проверить</button>
+            </div>
+            <div class="update-box" id="appUpdateBox" hidden>
+              <b id="appUpdateTitle"></b>
+              <p id="appUpdateNotes"></p>
+              <div class="update-progress" id="appUpdateProgress" hidden><span></span><div class="track"><div class="bar"></div></div></div>
+              <div class="row">
+                <button class="btn primary small" id="appUpdateDownload">Скачать и установить</button>
+                <button class="link" id="appUpdateManual" hidden>Скачать вручную с GitHub</button>
+                <button class="link" id="appUpdatePage">Страница релиза</button>
+              </div>
+            </div>
+            <p class="hint">Обновление скачивается сразу до последней версии.</p>
+          </div>
+          <div class="set-card">
+            <h4>Кэш обновлений</h4>
+            <div class="set-line">
+              <div class="set-copy"><b>Скачанные установщики</b><span id="updateCacheSize">Проверяю размер…</span></div>
+              <button class="btn ghost small" id="clearUpdateCache">Очистить</button>
+            </div>
+            <p class="hint">Удаляет сохранённые файлы обновлений. Если обновление уже скачано и ждёт перезапуска, сначала установите его.</p>
+          </div>
+          <div class="set-card">
+            <h4>Изменения</h4>
+            <div class="set-line">
+              <div class="set-copy"><b>Что нового</b><span>История версий приложения</span></div>
+              <button class="link" id="whatsNewBtn">Открыть</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="set-pane" data-set-pane="about">
+          <div class="set-card">
+            <h4>О приложении</h4>
+            <p class="set-text">Majestic Helper — неофициальный помощник по правилам и законам «Majestic RP».</p>
+            <div class="set-line">
+              <div class="set-copy"><b>Источники</b><span>Форум forum.majestic-rp.ru и вики majestic-rp.wiki</span></div>
+            </div>
+            <div class="row">
+              <button class="link" data-open="https://forum.majestic-rp.ru/forums/general-server-rules/">Правила на форуме</button>
+              <button class="link" data-open="https://majestic-rp.wiki/wiki/laws">Законы в вики</button>
+              <button class="link" data-open="https://t.me/teikerrr">Связь: @teikerrr</button>
+              <button class="link" id="privacyBtn">Политика конфиденциальности</button>
+            </div>
+            <p class="hint" id="dbInfo"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="settings-foot">
+      <span>Изменения применяются сразу · Majestic Helper <b id="setFootVersion"></b></span>
+      <button class="btn primary small" id="settingsDone">Готово</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="calcModal" hidden>
+  <div class="modal-card calc-card">
+    <div class="modal-head">
+      <h3>Калькулятор наказания</h3>
+      <button class="tb-btn" id="calcClose"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <p class="hint" style="margin-top:0">Добавьте пункты — покажем диапазон и сумму. Расчёт справочный: окончательный срок определяет администрация.</p>
+    <div class="calc-pick">
+      <input id="calcSearch" type="text" autocomplete="off" spellcheck="false" placeholder="Пункт, статья или ситуация — например, 5.1">
+      <div class="calc-suggest" id="calcSuggest"></div>
+    </div>
+    <div class="calc-list" id="calcList"></div>
+    <label class="calc-mult"><input type="checkbox" id="calcRp"> ×1.5 за срыв РП (п. 1.5)</label>
+    <label class="calc-mult"><input type="checkbox" id="calcDemorgan"> Администратор посадил в деморган — срок ×5</label>
+    <div class="calc-total" id="calcTotal"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary small" id="calcTimerStart">Запустить таймер наказания</button>
+      <button class="btn ghost small" id="calcClear">Очистить</button>
+    </div>
+    <div class="calc-list" id="calcTimers"></div>
+  </div>
+</div>
+
+<div class="modal" id="templateModal" hidden>
+  <div class="modal-card template-card">
+    <div class="modal-head">
+      <h3>Шаблон жалобы</h3>
+      <button class="tb-btn" id="templateClose"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="tpl-grid">
+      <label>Тип
+        <select id="tplType">
+          <option value="player">Жалоба на игрока</option>
+          <option value="admin">Жалоба на администратора</option>
+          <option value="report">Рапорт</option>
+        </select>
+      </label>
+      <label>Сервер
+        <select id="tplServer">
+          <option>New York</option>
+          <option>Тверской</option>
+          <option>Арбатский</option>
+        </select>
+      </label>
+      <label>Ваш ник
+        <input id="tplMe" placeholder="Ваш игровой ник">
+      </label>
+      <label>Нарушитель
+        <input id="tplNick" placeholder="Ник и ID, если есть">
+      </label>
+      <label>Пункт правила
+        <input id="tplRule" placeholder="например, 5.1">
+      </label>
+      <label>Дата и время
+        <input id="tplDate" placeholder="например, 10.12.2026, 21:40">
+      </label>
+    </div>
+    <label class="tpl-full">Суть нарушения
+      <textarea id="tplText" rows="3" placeholder="Что произошло: кто, где, при каких обстоятельствах"></textarea>
+    </label>
+    <label class="tpl-full">Доказательства
+      <textarea id="tplProof" rows="2" placeholder="Ссылки на видео, скриншоты, таймкоды"></textarea>
+    </label>
+    <div class="row">
+      <button class="btn primary" id="tplBuild">Собрать текст</button>
+      <button class="btn ghost" id="tplCopy">Копировать</button>
+      <button class="link" id="tplForum">Открыть форум жалоб</button>
+    </div>
+    <textarea id="tplOut" class="tpl-out" rows="10" readonly placeholder="Здесь появится готовый текст"></textarea>
+  </div>
+</div>
+
+<div class="modal" id="whatsNewModal" hidden>
+  <div class="modal-card whatsnew-card">
+    <div class="modal-head">
+      <div>
+        <span class="kicker">Обновление</span>
+        <h3 id="whatsNewTitle">Что нового</h3>
+      </div>
+      <button class="tb-btn" id="whatsNewClose"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="wn-version" id="whatsNewVersion"></div>
+    <ul class="wn-list" id="whatsNewList"></ul>
+    <button class="btn primary" id="whatsNewOk">Понятно</button>
+  </div>
+</div>
+
+<div class="modal" id="manualUpdateModal" hidden>
+  <div class="modal-card manual-news-card" role="dialog" aria-modal="true" aria-labelledby="manualUpdateTitle">
+    <div class="manual-news-top">
+      <span class="manual-news-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4z"/><path d="M17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11"/></svg>
+        Важная новость
+      </span>
+      <button class="tb-btn" id="manualUpdateClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="manual-news-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4H4z"/><path d="M17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11"/><path d="M12 21h2M11 14v3"/></svg>
+    </div>
+    <h3 id="manualUpdateTitle">Эта версия не может обновляться автоматически</h3>
+    <p class="manual-news-lead" id="manualUpdateLead">В установленной версии обнаружена ошибка проверки подписи — автообновление не сможет скачать новую версию.</p>
+    <div class="manual-news-reason">
+      <b>Что нужно сделать</b>
+      <span>Скачайте самую свежую версию вручную с GitHub и запустите установщик. Все настройки, таймеры и привязка Telegram сохранятся.</span>
+      <div class="manual-news-versions">
+        <span>Установлена: <b id="manualUpdateCurrent">—</b></span>
+        <i>→</i>
+        <span>Свежая: <b id="manualUpdateLatest">—</b></span>
+      </div>
+    </div>
+    <div class="manual-news-link">
+      <span>Ссылка на новую версию</span>
+      <code id="manualUpdateLink"></code>
+    </div>
+    <div class="manual-news-actions">
+      <button class="btn primary manual-news-download" id="manualUpdateDownload" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>
+        Скачать новую версию
+      </button>
+    </div>
+    <div class="manual-news-foot">
+      <button class="link" id="manualUpdateCopy" type="button">Скопировать ссылку</button>
+      <button class="link" id="manualUpdateLater" type="button">Позже</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="rulesDiffModal" hidden>
+  <div class="modal-card difftab-card">
+    <div class="modal-head">
+      <div>
+        <span class="kicker">Обновление базы</span>
+        <h3>Что изменилось в правилах</h3>
+      </div>
+      <button class="tb-btn" id="rulesDiffClose"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="diff-summary" id="rulesDiffSummary"></div>
+    <div class="diff-list" id="rulesDiffList"></div>
+    <button class="btn primary" id="rulesDiffOk">Понятно</button>
+  </div>
+</div>
+
+<div class="ny-gala" id="nyGala" hidden aria-hidden="true">
+  <canvas class="ny-gala-canvas" id="nyGalaCanvas" aria-hidden="true"></canvas>
+  <div class="ny-gala-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ny-gala-stars" aria-hidden="true"></div>
+  <div class="ny-gala-year-bg" id="nyGalaYearBg" aria-hidden="true">2027</div>
+  <div class="ny-gala-card" role="dialog" aria-modal="true" aria-labelledby="nyGalaTitle">
+    <button class="ny-gala-x" id="nyGalaX" type="button" aria-label="Закрыть поздравление">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+    </button>
+    <div class="ny-gala-emblem" aria-hidden="true">
+      <span class="ny-gala-halo"></span>
+      <svg viewBox="0 0 120 120">
+        <path class="ny-star-main" d="M60 10l10.5 29.5L100 50 70.5 60.5 60 90 49.5 60.5 20 50l29.5-10.5z"/>
+        <path class="ny-star-small" d="M96 18l3.2 8.8L108 30l-8.8 3.2L96 42l-3.2-8.8L84 30l8.8-3.2z"/>
+        <path class="ny-star-small" d="M24 74l2.5 6.8L33 83l-6.5 2.2L24 92l-2.5-6.8L15 83l6.5-2.2z"/>
+        <circle class="ny-star-dot" cx="32" cy="28" r="2.4"/>
+        <circle class="ny-star-dot" cx="88" cy="88" r="2.1"/>
+        <circle class="ny-star-dot" cx="103" cy="63" r="1.8"/>
+      </svg>
+    </div>
+    <span class="ny-gala-kicker">Новый год наступил</span>
+    <div class="ny-gala-year" id="nyGalaYear">2027</div>
+    <h2 class="ny-gala-title" id="nyGalaTitle">С Новым годом!</h2>
+    <p class="ny-gala-text">Пусть новый год будет ярким, спокойным и полным хороших событий. Счастья, удачи и только приятных поворотов на пути!</p>
+    <div class="ny-gala-wishes" aria-hidden="true">
+      <span>Мирного неба</span><i></i><span>Ярких побед</span><i></i><span>Добрых дорог</span>
+    </div>
+    <button class="ny-gala-ok" id="nyGalaOk" type="button">Спасибо, взаимно <span>✦</span></button>
+    <span class="ny-gala-brand">◈ Majestic Helper</span>
+  </div>
+</div>
+
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<div class="toast" id="toast" hidden></div>
+
+<script src="data/rules.js"></script>
+<script src="data/laws.js"></script>
+<script src="data/cases.js"></script>
+<script src="battlepass-items.js"></script>
+<script src="rp-terms.js"></script>
+<script src="whats-new.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

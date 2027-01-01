@@ -1,0 +1,18 @@
+# Игнорируемые файлы
+node_modules/
+dist/
+release/
+release-out/
+build/*.log
+build/*.bak
+raw/
+certs/
+.gigatool/
+.multitool/
+*.part
+*.tmp
+.env
+*.pfx
+*.p12
+app/models/
+docs/madjestic-ny.html

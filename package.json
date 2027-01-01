@@ -1,0 +1,28 @@
+{
+  "name": "majestic-helper",
+  "productName": "Majestic Helper",
+  "version": "1.0.0",
+  "description": "Majestic Helper — оффлайн-помощник по правилам и законам проекта Majestic RP.",
+  "main": "main.js",
+  "author": "Teiker",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "node tools/make-dist.mjs",
+    "installer": "electron-builder --win nsis --x64 --config electron-builder.yml --publish never",
+    "pack": "electron-builder --dir --config electron-builder.yml"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "javascript-obfuscator": "^5.12.0",
+    "rcedit": "^5.0.2"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "^0.2.0",
+    "discord-rpc": "^4.0.1",
+    "electron-updater": "^6.8.11",
+    "onnxruntime-node": "^1.23.2",
+    "uiohook-napi": "^1.5.5"
+  }
+}

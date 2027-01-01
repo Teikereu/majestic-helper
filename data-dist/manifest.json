@@ -1,0 +1,14 @@
+{
+  "version": 202701011600,
+  "updatedAt": "2027-01-01T10:00:00.000Z",
+  "rules": {
+    "file": "rules.json",
+    "sha256": "23d39f92afa6286740cf4b419e849e4b17e6d7b6a084fd86683d7a22c0dbde49",
+    "size": 1081733
+  },
+  "laws": {
+    "file": "laws.json",
+    "sha256": "fcbd84ee1f8524aa44736e415f826c2862a03a0f08df5a0dea85f592e2e0a83c",
+    "size": 6994405
+  }
+}

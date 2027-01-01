@@ -1,0 +1,38 @@
+name: Sync knowledge data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data-dist/**'
+      - '.github/workflows/sync-data.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-knowledge-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish manifest, rules and laws to data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan data-sync
+          git rm -rf --cached .
+          cp data-dist/manifest.json manifest.json
+          cp data-dist/rules.json rules.json
+          cp data-dist/laws.json laws.json
+          git add manifest.json rules.json laws.json
+          git commit -m "data: $(date -u +%Y%m%d%H%M)"
+          git push --force origin HEAD:data

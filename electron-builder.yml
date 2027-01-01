@@ -1,0 +1,78 @@
+appId: ru.majestic.helper
+productName: Majestic Helper
+copyright: Copyright © 2026 Teiker
+directories:
+  output: release
+  buildResources: build
+files:
+  - main.js
+  - preload.js
+  - semantic.js
+  - updater.js
+  - data-updater.js
+  - discord-presence.js
+  - package.json
+  - app/**/*
+  - node_modules/discord-rpc/**/*
+  - node_modules/node-fetch/**/*
+  - node_modules/ws/**/*
+  - node_modules/uiohook-napi/**/*
+  - node_modules/node-gyp-build/**/*
+  - node_modules/onnxruntime-node/package.json
+  - node_modules/onnxruntime-node/dist/**/*
+  - node_modules/onnxruntime-node/bin/napi-v6/win32/x64/onnxruntime.dll
+  - node_modules/onnxruntime-node/bin/napi-v6/win32/x64/onnxruntime_binding.node
+  - node_modules/onnxruntime-common/package.json
+  - node_modules/onnxruntime-common/dist/cjs/**/*
+  - node_modules/@huggingface/tokenizers/package.json
+  - node_modules/@huggingface/tokenizers/dist/tokenizers.cjs
+  - "!node_modules/onnxruntime-node/bin/napi-v6/darwin/**/*"
+  - "!node_modules/onnxruntime-node/bin/napi-v6/linux/**/*"
+  - "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**/*"
+  - "!node_modules/onnxruntime-node/bin/napi-v6/win32/x64/DirectML.dll"
+  - "!node_modules/onnxruntime-node/bin/napi-v6/win32/x64/dxcompiler.dll"
+  - "!node_modules/onnxruntime-node/bin/napi-v6/win32/x64/dxil.dll"
+asar: true
+asarUnpack:
+  - node_modules/uiohook-napi/**/*
+  - "**/*.node"
+  - "**/*.dll"
+  - node_modules/onnxruntime-node/bin/**/*
+  - app/models/**/*
+npmRebuild: false
+electronDist: node_modules/electron/dist
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: app/icon.ico
+  artifactName: Majestic-Helper-Setup-${version}.${ext}
+nsis:
+  warningsAsErrors: false
+  oneClick: false
+  perMachine: true
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  differentialPackage: store-asar
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Majestic Helper
+  uninstallDisplayName: Majestic Helper
+  installerIcon: app/icon.ico
+  uninstallerIcon: app/icon.ico
+  installerHeaderIcon: app/icon.ico
+  installerSidebar: build/installerSidebar.bmp
+  uninstallerSidebar: build/installerSidebar.bmp
+  installerHeader: build/installerHeader.bmp
+  include: build/installer.nsh
+  installerLanguages:
+    - ru_RU
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+afterPack: build/after-pack.cjs
+publish:
+  provider: github
+  owner: Teikereu
+  repo: majestic-helper
+  releaseType: release
