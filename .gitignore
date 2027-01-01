@@ -16,3 +16,5 @@ certs/
 *.p12
 app/models/
 docs/madjestic-ny.html
+build/*.out
+build/*.err

@@ -1,8 +1,8 @@
 ﻿!macro customWelcomePage
   !define MUI_WELCOMEPAGE_TITLE "Установка Majestic Helper"
   !define MUI_WELCOMEPAGE_TEXT "Помощник по правилам и законам проекта Majestic RP.$\r$\n$\r$\nНажмите «Далее», чтобы установить приложение."
-  !define MUI_BGCOLOR "1A1026"
-  !define MUI_TEXTCOLOR "F2EDFB"
+  !define MUI_BGCOLOR "1A090B"
+  !define MUI_TEXTCOLOR "FBEFEF"
   !insertmacro MUI_PAGE_WELCOME
 !macroend
 
